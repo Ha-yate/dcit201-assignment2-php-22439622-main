@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 // Name: Mohammed Mubarak Abdul-Nasir
 // Student ID: 22439622
-// Question 1: Encapsulation
+// Question 2: Inheritance
 class ElectronicItem extends Product
 {
     protected int $warrantyMonths;

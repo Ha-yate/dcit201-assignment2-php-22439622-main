@@ -3,50 +3,42 @@ declare(strict_types=1);
 
 // Name: Wumbei Ayman Saani Wumbei
 // Student ID: 22467023
-// Question 2: Inheritance
+// Question 3: Polymorphism
 
-require_once 'Product.php';
-require_once 'FoodItem.php';
-require_once 'ElectronicItem.php';
-require_once 'SmartPhone.php';
+require_once 'Network.php';
+require_once 'PaymentMethod.php';
+require_once 'MobileMoney.php';
+require_once 'CardPayment.php';
+require_once 'CashPayment.php';
+require_once 'BankTransfer.php';
+require_once 'Checkout.php';
 
-// Creating two food items
-$food1 = new FoodItem("Jasmine Rice 5kg", 120, "FD-001", "2025-12-01");
-$food2 = new FoodItem("Milo 500g", 85, "FD-002", "2027-12-01");
+// Creating payment methods
+$payments = [
+    new MobileMoney(Network::MTN, "0241234567"),
+    new CardPayment("1234567890123456"),
+    new CashPayment(),
+    new BankTransfer("GCB")
+];
 
-// Creating an electronic item
-$laptop = new ElectronicItem("HP Laptop", 4500, "EL-001", 24);
+// Processing payments
+$totalFees = 0;
 
-// Creating a smartphone
-$phone = new SmartPhone("Samsung Galaxy", 3200, "SP-001", 12, 256);
+echo "CHECKOUT PAYMENT METHODS\n\n";
 
-// Displaying product summaries
-echo "CAMPUS SHOP PRODUCTS\n\n";
+foreach ($payments as $payment) {
+    echo checkout($payment, 200) . "\n\n";
 
-echo $food1->getSummary() . "\n";
-echo $food2->getSummary() . "\n";
-echo $laptop->getSummary() . "\n";
-echo $phone->getSummary() . "\n";
+    $totalFees += $payment->getFee(200);
+}
 
-// Checking food expiry dates
-echo "\nEXPIRY CHECKS\n";
+echo "TOTAL FEES: GHS " . number_format($totalFees, 2) . "\n";
 
-echo "Jasmine Rice expired: ";
-var_dump($food1->isExpired("2026-12-28"));
+// Testing invalid mobile money phone number
+echo "\nINVALID PHONE NUMBER TEST\n";
 
-echo "Milo expired: ";
-var_dump($food2->isExpired("2026-12-28"));
-
-// Applying discount to smartphone
-echo "\nSMARTPHONE DISCOUNT\n";
-
-$phone->applyDiscount(10);
-
-echo $phone->getSummary() . "\n";
-
-// Testing inheritance
-echo "\nINHERITANCE CHECKS\n";
-
-var_dump($phone instanceof Product);
-
-echo "SmartPhone parent class: " . get_parent_class($phone) . "\n";
+try {
+    $invalidPayment = new MobileMoney(Network::MTN, "12345");
+} catch (InvalidArgumentException $e) {
+    echo "Invalid phone number rejected: " . $e->getMessage() . "\n";
+}

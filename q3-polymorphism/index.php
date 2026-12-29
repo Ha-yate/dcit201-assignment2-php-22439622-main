@@ -1,8 +1,8 @@
 <?php
 declare(strict_types=1);
 
-// Name: Wumbei Ayman Saani Wumbei
-// Student ID: 22467023
+// Name: Mohammed Mubarak Abdul-nasir
+// Student ID: 22439622
 // Question 3: Polymorphism
 
 require_once 'Network.php';

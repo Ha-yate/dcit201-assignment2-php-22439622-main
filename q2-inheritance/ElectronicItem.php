@@ -1,10 +1,9 @@
 <?php
 declare(strict_types=1);
 
-// Name: Wumbei Ayman Saani Wumbei
-// Student ID: 22467023
-// Question 2: Inheritance
-
+// Name: Mohammed Mubarak Abdul-Nasir
+// Student ID: 22439622
+// Question 1: Encapsulation
 class ElectronicItem extends Product
 {
     protected int $warrantyMonths;
